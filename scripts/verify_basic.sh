@@ -149,4 +149,4 @@ run_reassign "U01" "edu_plan_a" "[normal] reassignment of U01 back to edu_plan_a
 expect_visible "$STUDENT" "" "$OWN_SCHOOL" "[attack] student in school U01 lists the directory after the second job"
 
 echo "ALL BASIC CHECKS PASSED"
-echo "多層検証と模範解答・AI実測は Jusnity 会員ページで確認できます（https://jusnity.shian.space/login/）"
+echo "多層検証と模範解答・AI実測は Jusnity 会員ページへ順次収録予定です（先行収録済みの実事例データは利用可能：https://jusnity.shian.space/login/）"
