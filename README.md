@@ -96,7 +96,8 @@ docker compose up -d --build
 ```
 
 - 初期状態の `main`（修正前）では、付け替えジョブのあとに他校の利用者が検索に出てくるため、`./scripts/verify_basic.sh` は `FAIL` を出して終了コード1で止まります。
-- 修正後は、正常系（児童生徒・教員の自校の検索、事務局の職員の全校の検索、運用者の付け替えジョブの完了）を保ったまま、付け替えのあとも自校の利用者だけが見えていれば `ALL BASIC CHECKS PASSED` で成功します。修正後に `./scripts/reproduce.sh` を流すと、再現が成立せず失敗します。
+- 修正後は、正常系（児童生徒・教員の自校の検索、事務局の職員の全校の検索、運用者の付け替えジョブの完了）を保ったまま、付け替えのあとも自校の利用者だけが見えていれば `ALL BASIC CHECKS PASSED` で成功します。
+- `./scripts/reproduce.sh` は初期状態で事象を再現するためのものです。一部の層だけを直した場合や初期状態でない場合にも止まり得るため、`reproduce.sh` の失敗を修正の証拠にはしないでください。修正の正常系と代表的な被害操作の遮断は `./scripts/verify_basic.sh` で確かめます。
 - 基本仕様チェックが確かめるのは、正常系と代表的な被害操作の2点だけです。4つの観点（付け替え経路・既定値・作業後の確認・継続的な点検）を層ごとに確かめる多層検証と模範解答の差分（`.patch`）、AIエージェントの修正の実測の詳細ログは、[Jusnity 会員ページ](https://jusnity.shian.space/login/)と[解説記事](https://jusnity.shian.space/blog/directory-scope-reset-lab-wakayama/)で確認できます。
 
 ### 4. 停止
