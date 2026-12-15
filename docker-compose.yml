@@ -1,0 +1,48 @@
+name: jusnity-directory-scope-reset-lab-main
+
+# 教材用の脆弱な構成（架空データ）。ホストに公開するのは gateway の 127.0.0.1 だけ。
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: campus_directory
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo_pg_root_pass_change_me
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d campus_directory"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./app
+    environment:
+      DATABASE_URL: postgresql://dir_app:dir_app_demo_pass@db:5432/campus_directory
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+    networks:
+      - frontend
+      - backend
+
+  gateway:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${LAB_PORT:-25560}:8080"
+    networks:
+      - frontend
+
+networks:
+  frontend:
+  backend:
+    internal: true
